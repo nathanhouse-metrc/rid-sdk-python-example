@@ -96,13 +96,12 @@ UI / Helvetica and Cascadia Mono / Consolas / Menlo.
 ## Install
 
 The app depends on the SDK through an editable install of the local checkout
-(`-e ../rid-sdk/python[api]` in `requirements.txt`), so SDK changes are picked up
+(`-e ../rid-sdk/python` in `requirements.txt`), so SDK changes are picked up
 without reinstalling. If your rid-sdk checkout lives elsewhere, edit that path.
 
-The `[api]` extra matters: `retailid` has no required dependencies and only
-installs `requests` (used by `RetailIdClient` for the API tabs) with that extra.
-If you see `ImportError: The Retail ID API client requires the 'requests'
-package`, rerun `pip install -r requirements.txt` to pick it up.
+`retailid` has no runtime dependencies: QR encode/decode and `RetailIdClient`
+(used by the API tabs) use only the standard library, so there is no extra to
+install.
 
 Windows (PowerShell):
 

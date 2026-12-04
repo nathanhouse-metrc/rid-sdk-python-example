@@ -10,11 +10,11 @@ from __future__ import annotations
 import json
 import time
 import tkinter as tk
+import urllib.error
 from dataclasses import dataclass, field
 from tkinter import messagebox, ttk
 from typing import TYPE_CHECKING, Any, Callable
 
-import requests
 from retailid import RetailIdApiError, RetailIdClient, RetailIdConfigError, RetailIdTimeoutError
 from retailid.api import SALES_ENDPOINTS
 
@@ -197,7 +197,8 @@ def describe_error(e: BaseException) -> tuple[str, str, str]:
     if isinstance(e, RetailIdTimeoutError):
         return ("Request timed out", str(e),
                 "Calls that change data are not retried; check the result before sending again.")
-    if isinstance(e, requests.ConnectionError):
+    if isinstance(e, urllib.error.URLError):
+        # DNS, refused connection or TLS failures; the SDK passes these through unchanged.
         return ("Could not connect", str(e), "Check the state code or base URL in Settings.")
     if isinstance(e, ValueError):
         return ("Invalid input", str(e), "")

@@ -1,5 +1,4 @@
 # The retailid SDK is installed from a local checkout of rid-sdk, next to this repo.
-# Adjust the path if your checkout lives elsewhere. The [api] extra installs
-# requests, which the SDK's Retail ID API client (RetailIdClient) needs; without
-# it retailid only provides QR encode/decode.
--e ../rid-sdk/python[api]
+# Adjust the path if your checkout lives elsewhere. retailid has no runtime
+# dependencies: its Retail ID API client (RetailIdClient) uses only the standard library.
+-e ../rid-sdk/python
